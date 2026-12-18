@@ -7,8 +7,8 @@ on:
       - dienstplan_cloud_sync.py
       - .github/workflows/dienstplan-sync.yml
   schedule:
-    # alle 15 Minuten (UTC)
-    - cron: "*/15 * * * *"
+    # Alle 6 Stunden (360 Minuten)
+    - cron: "17 */6 * * *"
 
   workflow_dispatch: {}
 
@@ -38,8 +38,7 @@ jobs:
         env:
           WDR_USER: ${{ secrets.WDR_USER }}
           WDR_PASS: ${{ secrets.WDR_PASS }}
-          WDR_NAME_FRAGMENT: Reda Benmerad
-          # Optional, sonst gilt die Vorgabe im Skript:
+          WDR_NAME_FRAGMENT: Benmerad
           # WDR_WEEKS_AHEAD: "8"
         run: python dienstplan_cloud_sync.py
       - name: Commit and push changes
